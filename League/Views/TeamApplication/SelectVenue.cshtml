@@ -69,7 +69,7 @@
         function CheckUncheckItems() {
             document.querySelectorAll('#venue-list tr[data-venue-id]').forEach(function(r) {
                 if (r.getAttribute('data-venue-id') === document.querySelector('#@(Html.IdFor(m => m.VenueId))').value) {
-                    r.querySelector('td:first-child').innerHTML = '<i class="fas fa-check"></i>';
+                    r.querySelector('td:first-child').innerHTML = '<i class="bi bi-check-lg"></i>';
                 } else {
                     r.querySelector('td:first-child').innerHTML = '';
                 }

@@ -29,7 +29,6 @@ module.exports = function (grunt) {
             dist: {
                 files: {
                     'wwwroot/lib/bootstrap/bootstrap.css': 'Styles/bootstrap/custom_bootstrap.scss',  // "destination": "source" (no arrays!)
-                    'wwwroot/lib/fontawesome/fontawesome.css': 'Styles/fontawesome/fontawesome.scss',
                     'wwwroot/css/site.css': 'Styles/site/site.scss'
                 }
             }
@@ -57,8 +56,7 @@ module.exports = function (grunt) {
                 //dest: "css/bootstrap.min.css" // if dest: is missing, src will be replaced
                 files: {
                     'wwwroot/lib/bootstrap/bootstrap.min.css': 'wwwroot/lib/bootstrap/bootstrap.css',
-                    'wwwroot/css/site.min.css': 'wwwroot/css/site.css',
-                    'wwwroot/lib/fontawesome/fontawesome.min.css': 'wwwroot/lib/fontawesome/fontawesome.css'
+                    'wwwroot/css/site.min.css': 'wwwroot/css/site.css'
                 }
             }
         },
@@ -127,9 +125,9 @@ module.exports = function (grunt) {
         },
 
         copy: {
-            font_awesome_fonts: {
+            bootstrap_icons_font: {
                 files: [
-                    { cwd: 'node_modules/@fortawesome/fontawesome-free/webfonts/', expand: 'true', src: '**/*', dest: 'wwwroot/webfonts/' }
+                    { cwd: 'node_modules/bootstrap-icons/font/', expand: 'true', src: ['bootstrap-icons.min.css', 'fonts/**'], dest: 'wwwroot/lib/bootstrap-icons/' }
                 ]
             },
             css_images: {

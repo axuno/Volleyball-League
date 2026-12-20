@@ -72,8 +72,8 @@ public class SiteAlertTagHelper : TagHelper
     public override int Order => -1000;
 
     /// <summary>
-    /// FontAwesome icon name including the fa- prefix, that will override the default icons for <see cref="AlertType"/>s.
-    /// Example: fa-lightbulb-o, 
+    /// Bootstrap Icon class name including the bi- prefix, that will override the default icons for <see cref="AlertType"/>s.
+    /// Example: bi bi-lightbulb-fill
     /// If none is specified - "warning" is used
     /// To force no icon use "none"
     /// </summary>
@@ -81,10 +81,10 @@ public class SiteAlertTagHelper : TagHelper
     public string? IconClass { get; set; }
 
     /// <summary>
-    /// Defines the size of the FontAwesome Icon. Default is fa-2x.
+    /// Defines the size of the Bootstrap Icon. Default is icon-2x.
     /// </summary>
     [HtmlAttributeName("icon-size-class")]
-    public string? IconSizeClass { get; set; } = "fa-2x";
+    public string? IconSizeClass { get; set; } = "icon-2x";
 
     /// <summary>
     /// CSS class to append to the default CSS classes of <see cref="SiteAlertTagHelper"/>.
@@ -105,7 +105,7 @@ public class SiteAlertTagHelper : TagHelper
 
         if (string.IsNullOrWhiteSpace(IconSizeClass))
         {
-            IconSizeClass = "fa-2x";
+            IconSizeClass = "icon-2x";
         }
 
         if (!string.IsNullOrWhiteSpace(CssClass))
@@ -118,27 +118,27 @@ public class SiteAlertTagHelper : TagHelper
         switch (_type)
         {
             case AlertType.Success:
-                iconClassDefault = string.Join(' ', "fas fa-check-circle", IconSizeClass);
+                iconClassDefault = string.Join(' ', "bi bi-check-circle-fill", IconSizeClass);
                 CssClass = string.Format(alertDivClass, "alert-success");
                 break;
             case AlertType.Info:
-                iconClassDefault = string.Join(' ', "fas fa-info-circle", IconSizeClass);
+                iconClassDefault = string.Join(' ', "bi bi-info-circle-fill", IconSizeClass);
                 CssClass = string.Format(alertDivClass, "alert-info");
                 break;
             case AlertType.Warning:
-                iconClassDefault = string.Join(' ', "fas fa-exclamation-triangle", IconSizeClass);
+                iconClassDefault = string.Join(' ', "bi bi-exclamation-triangle-fill", IconSizeClass);
                 CssClass = string.Format(alertDivClass, "alert-warning");
                 break;
             case AlertType.Danger:
-                iconClassDefault = string.Join(' ', "fas fa-times-circle", IconSizeClass);
+                iconClassDefault = string.Join(' ', "bi bi-x-circle-fill", IconSizeClass);
                 CssClass = string.Format(alertDivClass, "alert-danger");
                 break;
             case AlertType.Primary:
-                iconClassDefault = string.Join(' ', "fas fa-info-circle", IconSizeClass);
+                iconClassDefault = string.Join(' ', "bi bi-info-circle-fill", IconSizeClass);
                 CssClass = string.Format(alertDivClass, "alert-primary");
                 break;
             case AlertType.Secondary:
-                iconClassDefault = string.Join(' ', "fas fa-info-circle", IconSizeClass);
+                iconClassDefault = string.Join(' ', "bi bi-info-circle-fill", IconSizeClass);
                 CssClass = string.Format(alertDivClass, "alert-secondary");
                 break;
         }

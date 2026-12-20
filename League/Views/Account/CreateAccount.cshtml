@@ -50,7 +50,7 @@
             <div class="input-group">
                 <input asp-for="Email" class="form-control" required="required" type="text" />
                 <span class="input-group-text">
-                    <i class="fas fa-envelope"></i>
+                    <i class="bi bi-envelope-fill"></i>
                 </span>
             </div>
             <span asp-validation-for="Email" class="text-danger"></span>
@@ -62,14 +62,14 @@
                        onclick="javascript:if (document.images) document.images.CaptchaImage.src = '@Url.Action(nameof(Captcha.Index), nameof(Captcha))?new=1&amp;time=' + new Date().getTime(); return false;"
                        onkeyup="javascript:if (document.images && event.keyCode !== 9) document.images.CaptchaImage.src = '@Url.Action(nameof(Captcha.Index), nameof(Captcha))?new=1&amp;time=' + new Date().getTime(); return false;"
                        style="cursor: pointer">
-                    <i class="fa fa-sync-alt fa-2x" style="margin: 0 5px 0 5px;" title="@Localizer["Reload"]"></i>
+                    <i class="bi bi-arrow-repeat icon-2x" style="margin: 0 5px 0 5px;" title="@Localizer["Reload"]"></i>
                 </button><br />
             </div>
             <label asp-for="Captcha" class="form-label mt-2"></label>
             <div class="input-group">
                 <input asp-for="Captcha" required="required" type="text" class="form-control" maxlength="7" />
                 <span class="input-group-text">
-                    <i class="fas fa-equals"></i>
+                    <svg class="icon-svg" viewBox="0 0 448 512" aria-hidden="true"><path d="M416 304H32c-17.67 0-32 14.33-32 32v32c0 17.67 14.33 32 32 32h384c17.67 0 32-14.33 32-32v-32c0-17.67-14.33-32-32-32zm0-192H32c-17.67 0-32 14.33-32 32v32c0 17.67 14.33 32 32 32h384c17.67 0 32-14.33 32-32v-32c0-17.67-14.33-32-32-32z"/></svg>
                 </span>
             </div>
             <span asp-validation-for="Captcha" class="text-danger"></span>

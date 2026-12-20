@@ -12,7 +12,7 @@
     {
         <div class="mb-0 pb-1">
             <h2 class="h2">@ViewData["Title"]</h2>
-            <site-alert type="Info" icon="fas fa-users" icon-size-class="fa-3x">
+            <site-alert type="Info" icon="bi bi-people-fill" icon-size-class="icon-3x">
                 <h4 class="h4">@Localizer["There are no teams at this time"].</h4>
             </site-alert>
         </div>
@@ -50,7 +50,7 @@
                             <tr>
                                 <th>@Localizer["Team"]</th>
                                 <th>@Localizer["Club"]</th>
-                                <th class="text-center"><i class="fas fa-info-circle"></i></th>
+                                <th class="text-center"><i class="bi bi-info-circle-fill"></i></th>
                             </tr>
                         </thead>
                         <tbody>
@@ -62,7 +62,7 @@
                                     <tr>
                                         <td>@t.TeamNameForRound</td>
                                         <td>@t.TeamClubName</td>
-                                        <td class="text-center"><a asp-action="@nameof(League.Controllers.Team.Single)" asp-controller="@nameof(League.Controllers.Team)" asp-route-tenant="@tenantUrlSegment" asp-route-id="@t.TeamId" class=""><i class="fas fa-ellipsis-h"></i></a></td>
+                                        <td class="text-center"><a asp-action="@nameof(League.Controllers.Team.Single)" asp-controller="@nameof(League.Controllers.Team)" asp-route-tenant="@tenantUrlSegment" asp-route-id="@t.TeamId" class=""><i class="bi bi-three-dots"></i></a></td>
                                     </tr>
                                 }
                             }

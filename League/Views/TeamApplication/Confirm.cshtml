@@ -34,7 +34,7 @@
         @if (Model.SessionModel.Team.MatchDayOfWeek.HasValue && Model.SessionModel.Team.MatchTime.HasValue)
         {
             // MatchTime is defined as a zoned time, NOT UTC. It is always the same, never mind DST
-            <i class="far fa-calendar-alt"></i><span class="d-inline-block me-2"></span>
+            <i class="bi bi-calendar3"></i><span class="d-inline-block me-2"></span>
             @DateTimeFormatInfo.CurrentInfo.GetDayName((DayOfWeek)Model.SessionModel.Team.MatchDayOfWeek)<text>, </text>@(DateTime.UtcNow.Date.Add(Model.SessionModel.Team.MatchTime.Value.ToTimeSpan()).ToShortTimeString())<text> </text>@(TimeZoneConverter.ToZonedTime(DateTime.UtcNow)!.Abbreviation)
         }
         else
@@ -53,14 +53,14 @@
         {
             <div class="text-success col-md-3">@(Model.SessionModel.Venue!.IsNew ? Localizer["New venue"] : Localizer["Existing venue"])</div>
             <div class="col-md-7 mb-2">
-                <div><i class="fas fa-map-marker-alt"></i><span class="d-inline-block me-2"></span><span class="fw-bold">@Model.SessionModel.Venue.Name</span></div>
+                <div><i class="bi bi-geo-alt-fill"></i><span class="d-inline-block me-2"></span><span class="fw-bold">@Model.SessionModel.Venue.Name</span></div>
                 <div>@(string.Join(", ", Model.SessionModel.Venue.PostalCode, Model.SessionModel.Venue.City, Model.SessionModel.Venue.Street))</div>
             </div>
             @if (!string.IsNullOrWhiteSpace(Model.SessionModel.Venue.Direction))
             {
                 <div class="text-success col-md-3">@Localizer["Directions, hints"]</div>
                 <div class="col-md-7 mb-2">
-                    <div><i class="fas fa-info-circle"></i><span class="d-inline-block me-2"></span>@Model.SessionModel.Venue.Direction</div>
+                    <div><i class="bi bi-info-circle-fill"></i><span class="d-inline-block me-2"></span>@Model.SessionModel.Venue.Direction</div>
                 </div>
             }
         }

@@ -54,10 +54,10 @@ public class SiteValidationSummaryTagHelper : TagHelper
     public string Class { get; set; } = "d-flex align-items-center alert alert-danger rounded px-3";
 
     /// <summary>
-    /// The FontAwesome Icon css classes.
-    /// Default: fas fa-times-circle fa-2x
+    /// The Bootstrap Icon css classes.
+    /// Default: bi bi-x-circle-fill icon-2x
     /// </summary>
-    public string IconClass { get; set; } = "fas fa-times-circle fa-2x";
+    public string IconClass { get; set; } = "bi bi-x-circle-fill icon-2x";
 
     /// <summary>
     /// If <c>false</c>, the summary is displayed with design "danger",
@@ -123,7 +123,7 @@ public class SiteValidationSummaryTagHelper : TagHelper
             if (Warning)
             {
                 Class = Class.Replace("alert-danger", "alert-warning");
-                IconClass = IconClass.Replace("fa-times-circle", "fa-exclamation-triangle");
+                IconClass = IconClass.Replace("bi-x-circle-fill", "bi-exclamation-triangle-fill");
             }
 
             // use "div" instead of "alert"

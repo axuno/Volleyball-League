@@ -10,7 +10,7 @@
         <div class="col-12 pb-2">
             <h2 class="h2">@ViewData["Title"]</h2>
             <div class="mb-0 pb-1">
-                <site-alert type="Info" icon="fas fa-map-marker-alt" icon-size-class="fa-3x">
+                <site-alert type="Info" icon="bi bi-geo-alt-fill" icon-size-class="icon-3x">
                     <h4 class="h4">@Localizer["There are no venue details available at this time"].</h4>
                 </site-alert>
             </div>
@@ -24,7 +24,7 @@
         @if (Model.IsSingleValue)
         {
             var venue = Model.Venues[0];
-            <h3 class="h3"><i class="fas fa-map-marker-alt"></i> @venue.VenueName</h3>
+            <h3 class="h3"><i class="bi bi-geo-alt-fill"></i> @venue.VenueName</h3>
             <hr class="mb-4" />
         }
         else

@@ -87,7 +87,7 @@
                 <div id="@(Model.MatchDate)-c" class="input-group" data-input-type="date" data-td-target-input="nearest" data-td-target-toggle="nearest">
                     <input asp-for="MatchDate" type="text" asp-format="{0:@(CultureInfo.CurrentCulture.DateTimeFormat.ShortDatePattern)}" autofocus autocomplete="off" class="form-control@(AddDateErr())" aria-describedby="@nameof(Model.MatchDate)HelpBlock" />
                     <span class="input-group-text" data-td-target="@nameof(Model.MatchDate)-c" data-td-toggle="datetimepicker">
-                        <i class="far fa-calendar-alt"></i>
+                        <i class="bi bi-calendar3"></i>
                     </span>
                 </div>
                 <small id="@nameof(Model.MatchDate)HelpBlock" class="d-block form-text text-muted">
@@ -101,7 +101,7 @@
                 <div id="@(Model.MatchTimeFrom)-c" class="input-group" data-input-type="time" data-td-target-input="nearest" data-td-target-toggle="nearest">
                     <input asp-for="MatchTimeFrom" type="text" asp-format="{0:@(CultureInfo.CurrentCulture.DateTimeFormat.ShortTimePattern)}" autocomplete="off" class="form-control" aria-describedby="@nameof(Model.MatchTimeFrom)HelpBlock" />
                     <span class="input-group-text" data-td-target="@nameof(Model.MatchTimeFrom)-c" data-td-toggle="datetimepicker">
-                        <i class="far fa-clock"></i>
+                        <i class="bi bi-clock"></i>
                     </span>
                 </div>
                 <small id="@nameof(Model.MatchTimeFrom)HelpBlock" class="d-block form-text text-muted">
@@ -114,7 +114,7 @@
                 <div id="@(Model.MatchTimeTo)-c" class="input-group" data-input-type="time" data-td-target-input="nearest" data-td-target-toggle="nearest">
                     <input asp-for="MatchTimeTo" type="text" asp-format="{0:@(CultureInfo.CurrentCulture.DateTimeFormat.ShortTimePattern)}" autocomplete="off" class="form-control" aria-describedby="@nameof(Model.MatchTimeTo)HelpBlock" />
                     <span class="input-group-text" data-td-target="@nameof(Model.MatchTimeTo)-c" data-td-toggle="datetimepicker">
-                        <i class="far fa-clock"></i>
+                        <i class="bi bi-clock"></i>
                     </span>
                 </div>
                 <small id="@nameof(Model.MatchTimeTo)HelpBlock" class="d-block form-text text-muted">
@@ -208,7 +208,7 @@
                 {
                     // This creates a 'formaction' attribute on the button element
                     <button type="submit" value="delete" class="btn btn-lg btn-warning"
-                            asp-controller="@nameof(League.Controllers.Match)" asp-action="@nameof(League.Controllers.Match.RemoveResult)" asp-route-tenant="@tenantUrlSegment"><i class="fas fa-exclamation-triangle"></i>&nbsp;@Localizer["Remove result entry"]</button>
+                            asp-controller="@nameof(League.Controllers.Match)" asp-action="@nameof(League.Controllers.Match.RemoveResult)" asp-route-tenant="@tenantUrlSegment"><i class="bi bi-exclamation-triangle-fill"></i>&nbsp;@Localizer["Remove result entry"]</button>
                 }
             </div>
         </div>
@@ -228,7 +228,7 @@
             const parentLocale = '@(CultureInfo.CurrentCulture.Parent.TwoLetterISOLanguageName)';
             const hourCycle = '@(CultureInfo.CurrentCulture.DateTimeFormat.ShortTimePattern.Contains("t") ? 12 : 24)';
 
-            const tdFactory = new Site.TempusDominusFactory(locale, parentLocale, hourCycle, false);
+            const tdFactory = new Site.TempusDominusFactory(locale, parentLocale, hourCycle);
             [].forEach.call(document.querySelectorAll('[data-input-type="date"]'), function (el) {
                 tdFactory.CreateCalendarPicker(el, '@(CultureInfo.CurrentCulture.DateTimeFormat.ShortDatePattern)');
             });
