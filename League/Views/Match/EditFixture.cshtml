@@ -41,7 +41,7 @@
                 <div id="@(Model.MatchDate)-c" class="input-group" data-input-type="date" data-td-target-input="nearest" data-td-target-toggle="nearest">
                     <input asp-for="MatchDate" type="text" asp-format="{0:@(CultureInfo.CurrentCulture.DateTimeFormat.ShortDatePattern)}" autofocus autocomplete="off" class="form-control" aria-describedby="@nameof(Model.MatchDate)HelpBlock" />
                     <span class="input-group-text" data-td-target="@nameof(Model.MatchDate)-c" data-td-toggle="datetimepicker">
-                        <i class="far fa-calendar-alt"></i>
+                        <i class="bi bi-calendar3"></i>
                     </span>
                 </div>
                 <small id="@nameof(Model.MatchDate)HelpBlock" class="d-block form-text text-muted">
@@ -56,7 +56,7 @@
                 <div id="@(Model.MatchTime)-c" class="input-group" data-input-type="time" data-td-target-input="nearest" data-td-target-toggle="nearest">
                     <input asp-for="MatchTime" type="text" asp-format="{0:@(CultureInfo.CurrentCulture.DateTimeFormat.ShortTimePattern)}" autocomplete="off" class="form-control" aria-describedby="@nameof(Model.MatchTime)HelpBlock" />
                     <span class="input-group-text" data-td-target="@nameof(Model.MatchTime)-c" data-td-toggle="datetimepicker">
-                        <i class="far fa-clock"></i>
+                        <i class="bi bi-clock"></i>
                     </span>
                 </div>
                 <small id="@nameof(Model.MatchTime)HelpBlock" class="d-block form-text text-muted">
@@ -75,7 +75,7 @@
                             @string.Join(", ", Model.PlannedMatch.VenueName, Model.PlannedMatch.VenueExtension).TrimEnd(',', ' ')
                         </div>
                         <span class="input-group-text" data-bs-target="#select-venue" data-bs-toggle="modal">
-                            <i class="fas fa-edit"></i>
+                            <i class="bi bi-pencil-fill"></i>
                         </span>
                     </div>
                 </div>
@@ -129,7 +129,7 @@
             const parentLocale = '@(CultureInfo.CurrentCulture.Parent.TwoLetterISOLanguageName)';
             const hourCycle = '@(CultureInfo.CurrentCulture.DateTimeFormat.ShortTimePattern.Contains("t") ? 12 : 24)';
 
-            const tdFactory = new Site.TempusDominusFactory(locale, parentLocale, hourCycle, false);
+            const tdFactory = new Site.TempusDominusFactory(locale, parentLocale, hourCycle);
             [].forEach.call(document.querySelectorAll('[data-input-type="date"]'), function (el) {
                 tdFactory.CreateCalendarPicker(el, '@(CultureInfo.CurrentCulture.DateTimeFormat.ShortDatePattern)');
             });
@@ -140,7 +140,7 @@
             document.getElementById('select-venue').addEventListener('show.bs.modal', function(e) {
                 document.querySelectorAll('#select-venue tr[data-venue-id]').forEach(function(r) {
                     if (r.getAttribute('data-venue-id') === document.getElementById('@Html.IdFor(m => m.VenueId)').value) {
-                        r.querySelector('td:first-child').innerHTML = '<i class="fas fa-check"></i>';
+                        r.querySelector('td:first-child').innerHTML = '<i class="bi bi-check-lg"></i>';
                     } else {
                         r.querySelector('td:first-child').innerHTML = '';
                     }

@@ -43,7 +43,7 @@ ViewContext.ViewData.TemplateInfo.HtmlFieldPrefix = Model.HtmlFieldPrefix;
                 }
             </select>
             <span id="@Html.IdFor(m => m.MatchDayOfWeek)" class="input-group-text">
-                <i class="far fa-calendar-alt"></i>
+                <i class="bi bi-calendar3"></i>
             </span>
             @*<span asp-validation-for="MatchDayOfWeek" class="text-danger"></span>*@
         </div>
@@ -55,7 +55,7 @@ ViewContext.ViewData.TemplateInfo.HtmlFieldPrefix = Model.HtmlFieldPrefix;
         <div id="@nameof(Model.MatchTime)-c" class="input-group" data-input-type="time" data-td-target-input="nearest" data-td-target-toggle="nearest">
             <input asp-for="MatchTime" type="text" asp-format="{0:@(CultureInfo.CurrentCulture.DateTimeFormat.ShortTimePattern)}" autocomplete="off" class="form-control" aria-describedby="@nameof(Model.MatchTime)HelpBlock" />
             <span class="input-group-text" data-td-target="@nameof(Model.MatchTime)-c" data-td-toggle="datetimepicker">
-                <i class="far fa-clock"></i>
+                <i class="bi bi-clock"></i>
             </span>
         </div>
         <small id="@nameof(Model.MatchTime)HelpBlock" class="d-block form-text text-muted">
@@ -90,7 +90,7 @@ ViewContext.ViewData.TemplateInfo.HtmlFieldPrefix = Model.HtmlFieldPrefix;
     const parentLocale = '@(CultureInfo.CurrentCulture.Parent.TwoLetterISOLanguageName)';
     const hourCycle = '@(CultureInfo.CurrentCulture.DateTimeFormat.ShortTimePattern.Contains("t") ? 12 : 24)';
 
-    const tdFactory = new Site.TempusDominusFactory(locale, parentLocale, hourCycle, false);
+    const tdFactory = new Site.TempusDominusFactory(locale, parentLocale, hourCycle);
     [].forEach.call(document.querySelectorAll('[data-input-type="time"]'), function (el) {
         tdFactory.CreateTimePicker(el, '@(CultureInfo.CurrentCulture.DateTimeFormat.ShortTimePattern.Replace("tt", "T"))');
     });

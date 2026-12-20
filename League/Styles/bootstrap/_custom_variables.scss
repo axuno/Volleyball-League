@@ -1,3 +1,5 @@
+@use 'sass:color';
+
 // Required
 @import '../../node_modules/bootstrap/scss/functions';
 
@@ -51,10 +53,10 @@ $font-family-sans-serif: Arial, "Helvetica Neue", Helvetica, sans-serif;
 //
 // Dropdown menu container and contents.
 $dropdown-link-color: $gray-800;
-$dropdown-link-hover-bg: transparentize(lighten($primary, 30%), .6);
+$dropdown-link-hover-bg: color.adjust(color.adjust($primary, $lightness: 30%), $alpha: -0.6);
 
 $dropdown-link-active-color: $black;
-$dropdown-link-active-bg: lighten($primary, 30%);
+$dropdown-link-active-bg: color.adjust($primary, $lightness: 30%);
 
 // Borders
 $border-radius: 0.4rem;
@@ -70,7 +72,7 @@ $link-hover-decoration: underline;
 
 // Forms
 
-$input-focus-bg: transparentize(lighten($success, 50%),.5);
+$input-focus-bg: color.adjust(color.adjust($success, $lightness: 50%), $alpha: -0.5);
 $input-bg: $white;
 $form-select-bg: $input-bg;
 
@@ -81,7 +83,7 @@ $navbar-dark-active-color: $white;
 $nav-tabs-border-color: $primary;
 // $nav-tabs-link-hover-border-color: $gray-200 $gray-200 $nav-tabs-border-color !default; // DOES NOT WORK, see hover mix-in
 $nav-tabs-link-active-color: $black;
-$nav-tabs-link-active-bg: lighten($success, 45%);
+$nav-tabs-link-active-bg: color.adjust($success, $lightness: 45%);
 $nav-tabs-link-active-border-color: $nav-tabs-border-color $nav-tabs-border-color $nav-tabs-border-color;
 
 // Components

@@ -162,7 +162,7 @@ public class MainNavigationNodeBuilder : IMainNavigationNodeBuilder
             Key = "League_Home",
             Text = string.Empty,
             Url = "/",
-            IconCssClass = "fas fa-1x fa-home"
+            IconCssClass = "bi bi-house-fill"
         };
 
         #endregion
@@ -274,7 +274,7 @@ public class MainNavigationNodeBuilder : IMainNavigationNodeBuilder
                 Key = "Top_Account",
                 Text = string.Empty,
                 Url = TenantLink.Action(nameof(Manage.Index), nameof(Manage)),
-                IconCssClass = "fas fa-1x fa-user-check",
+                IconCssClass = "bi bi-person-check-fill",
                 CssClass = "dropdown-menu-end"
             };
             account.ChildNodes.AddRange([
@@ -309,7 +309,7 @@ public class MainNavigationNodeBuilder : IMainNavigationNodeBuilder
                 Key = "Top_Account",
                 Text = string.Empty,
                 Url = TenantLink.Action(nameof(Account.SignIn), nameof(Account)),
-                IconCssClass = "fas fa-user-plus",
+                IconCssClass = "bi bi-person-plus-fill",
                 CssClass = "dropdown-menu-end"
             };
             account.ChildNodes.AddRange([
@@ -413,7 +413,7 @@ public class MainNavigationNodeBuilder : IMainNavigationNodeBuilder
             Key = "Tenant_Contact",
             Text = Localizer["Contact"],
             Url = TenantLink.LinkGenerator.GetPathByName(RouteNames.TenantContact, new { tenant = TenantContext.SiteContext.UrlSegmentValue }),
-            IconCssClass = "fas fa-1x fa-home"
+            IconCssClass = "bi bi-house-fill"
         });
 
         if (!TenantContext.IsDefault)

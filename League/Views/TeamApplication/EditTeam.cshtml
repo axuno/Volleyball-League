@@ -50,7 +50,7 @@
         const parentLocale = '@(CultureInfo.CurrentCulture.Parent.TwoLetterISOLanguageName)';
         const hourCycle = '@(CultureInfo.CurrentCulture.DateTimeFormat.ShortTimePattern.Contains("t") ? 12 : 24)';
 
-        const tdFactory = new Site.TempusDominusFactory(locale, parentLocale, hourCycle, false);
+        const tdFactory = new Site.TempusDominusFactory(locale, parentLocale, hourCycle);
         [].forEach.call(document.querySelectorAll('[data-input-type="time"]'), function (el) {
             tdFactory.CreateTimePicker(el, '@(CultureInfo.CurrentCulture.DateTimeFormat.ShortTimePattern.Replace("tt", "T"))');
         });

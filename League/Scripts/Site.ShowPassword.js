@@ -11,21 +11,21 @@ Example:
 ==> <div class="input-group">
 ==>     <input asp-for="Password" class="form-control" />
 ==>     <span class="input-group-append input-group-text" style="cursor: pointer" onclick="Site.ShowHidePassword(this)">
-==>         <i class="fas fa-eye"></i>
+==>         <i class="bi bi-eye-fill"></i>
         </span>
     </div>
     <span asp-validation-for="Password" class="text-danger"></span>
 </div>
 */
 Site.ShowHidePassword = function(eyeButton) {
-    var fas = eyeButton.querySelector('.fas');
-    if (fas.classList.contains('fa-eye')) {
-        fas.classList.remove('fa-eye');
-        fas.classList.add('fa-eye-slash');
+    var icon = eyeButton.querySelector('.bi');
+    if (icon.classList.contains('bi-eye-fill')) {
+        icon.classList.remove('bi-eye-fill');
+        icon.classList.add('bi-eye-slash-fill');
         eyeButton.parentNode.querySelector('input').setAttribute('type', 'text');
     } else {
-        fas.classList.remove('fa-eye-slash');
-        fas.classList.add('fa-eye');
+        icon.classList.remove('bi-eye-slash-fill');
+        icon.classList.add('bi-eye-fill');
         eyeButton.parentNode.querySelector('input').setAttribute('type', 'password');
     }
 };

@@ -8,7 +8,7 @@ namespace League.Tests.EmbeddedResources
     {
         [TestCase("lib/bootstrap/bootstrap.min.css")]
         [TestCase("lib/bootstrap/bootstrap-all.min.js")]
-        [TestCase("lib/fontawesome/fontawesome.css")]
+        [TestCase("lib/bootstrap-icons/bootstrap-icons.min.css")]
         [TestCase("lib/tempus-dominus/tempus-dominus.all.min.js")]
         public void EmbeddedResourceFileProvider_ReturnsFileInfo_WhenFileExists(string file)
         {

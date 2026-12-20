@@ -15,7 +15,7 @@
     {
         <div class="mb-0 pb-1">
             <h2 class="h2">@ViewData["Title"]</h2>
-            <site-alert type="Info" icon="fas fa-calendar-times" icon-size-class="fa-3x">
+            <site-alert type="Info" icon="bi bi-calendar-x-fill" icon-size-class="icon-3x">
                 <h4 class="h4">@Localizer["There are no match results at this time"].</h4>
             </site-alert>
         </div>
@@ -54,7 +54,7 @@
             <div class="tab-pane@{if (r.RoundId == activeRoundId) {<text> show active</text>}}" id="tab-@(r.RoundId)" role="tabpanel">
                 <div class="text-success">@r.RoundTypeDescription</div>
                 <button type="button" id="team-filter-@r.RoundId" class="team-filter my-2 d-none" data-bs-toggle="tooltip" title="@Localizer["Remove filter for team"]" tabindex="0">
-                    <i class="fas fa-1x fa-times-circle me-2"></i>
+                    <i class="bi bi-x-circle-fill me-2"></i>
                     <span class="badge bg-dark"></span>
                 </button>
                 <div class="rounded table-responsive" style="min-height: 13rem">@* min height assures dropdowns are not clipped *@
@@ -73,7 +73,7 @@
                                 {
                                     <th class="result" data-bs-toggle="tooltip" title="@Localizer["Set {0}", i + 1]: @Localizer["Ball Points"]">@Localizer["S"]@(i + 1)</th>
                                 }
-                                <th class="context-menu" data-bs-toggle="tooltip" title="@Localizer["Menu"]"><i class="fas fa-ellipsis-v"></i></th>
+                                <th class="context-menu" data-bs-toggle="tooltip" title="@Localizer["Menu"]"><i class="bi bi-three-dots-vertical"></i></th>
                             </tr>
                         </thead>
                         <tbody>
@@ -141,7 +141,7 @@
                                         <td class="context-menu">
                                             <div class="dropdown text-center">
                                                 <a href="#" class="stretched-link" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                                    <i class="fas fa-ellipsis-v" style="font-size: .8rem"></i>
+                                                    <i class="bi bi-three-dots-vertical" style="font-size: .8rem"></i>
                                                 </a>
                                                 <div class="dropdown-menu shadow" role="menu">
                                                     <a href="#" tabindex="0" data-round-id="@match.RoundId" data-team-name="@match.HomeTeamNameForRound" class="dropdown-item filter-link">@Localizer["Filter matches for this team"]</a>
@@ -153,7 +153,7 @@
                                             </div>
                                             <div class="dropdown">
                                                 <a href="#" class="stretched-link" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                                    <i class="fas fa-ellipsis-v" style="font-size: .8rem"></i>
+                                                    <i class="bi bi-three-dots-vertical" style="font-size: .8rem"></i>
                                                 </a>
                                                 <div class="dropdown-menu shadow" role="menu">
                                                     <a href="#" tabindex="0" data-round-id="@match.RoundId" data-team-name="@match.GuestTeamNameForRound" class="dropdown-item filter-link">@Localizer["Filter matches for this team"]</a>

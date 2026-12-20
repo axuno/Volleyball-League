@@ -38,7 +38,7 @@
             @if (Model.TeamVenueRoundInfo.MatchDayOfWeek.HasValue && Model.TeamVenueRoundInfo.MatchTime.HasValue)
             {
                 @* MatchTime is defined as a zoned time, NOT UTC. It is always the same, never mind DST*@
-                <i class="far fa-calendar-alt"></i><span class="d-inline-block me-2"></span>@DateTimeFormatInfo.CurrentInfo.GetDayName((DayOfWeek)Model.TeamVenueRoundInfo.MatchDayOfWeek)<text>, </text> 
+                <i class="bi bi-calendar3"></i><span class="d-inline-block me-2"></span>@DateTimeFormatInfo.CurrentInfo.GetDayName((DayOfWeek)Model.TeamVenueRoundInfo.MatchDayOfWeek)<text>, </text> 
                 @(DateTime.UtcNow.Date.Add(Model.TeamVenueRoundInfo.MatchTime.Value).ToShortTimeString())<text> </text>@(Model.TimeZoneConverter.ToZonedTime(DateTime.UtcNow)!.Abbreviation)
             }
             else
@@ -52,7 +52,7 @@
             @if (Model.TeamVenueRoundInfo.VenueId.HasValue)
             {
                 <div>
-                    <i class="fas fa-map-marker-alt"></i><span class="d-inline-block me-2"></span><span class="fw-bold">@Model.TeamVenueRoundInfo.VenueName</span>
+                    <i class="bi bi-geo-alt-fill"></i><span class="d-inline-block me-2"></span><span class="fw-bold">@Model.TeamVenueRoundInfo.VenueName</span>
                     <span>
                         @{
                             if (!string.IsNullOrWhiteSpace(Model.TeamVenueRoundInfo.VenueExtension))
@@ -84,19 +84,19 @@
 
                     <div class="text-success col-md-3">@Localizer["Team contact"]</div>
                     <div class="col-md-7 mb-2">
-                        <div class="fw-bold"><i class="fas fa-user me-2"></i>&nbsp;@userInfo.CompleteNameWithNickName</div>
-                        <div><i class="far fa-envelope me-2"></i><a href="mailto:@userInfo.Email">@userInfo.Email</a></div>
+                        <div class="fw-bold"><i class="bi bi-person-fill me-2"></i>&nbsp;@userInfo.CompleteNameWithNickName</div>
+                        <div><i class="bi bi-envelope me-2"></i><a href="mailto:@userInfo.Email">@userInfo.Email</a></div>
                         @if (!string.IsNullOrEmpty(userInfo.PhoneNumber))
                         {
                             <span class="d-inline-block me-4">
-                                <i class="fas fa-phone-square-alt me-2"></i>
+                                <i class="bi bi-phone-vibrate-fill me-2"></i>
                                 <a href="@TelUriPhoneNo(userInfo.PhoneNumber)">@DisplayPhoneNo(userInfo.PhoneNumber)</a>
                             </span>
                         }
                         @if (!string.IsNullOrEmpty(userInfo.PhoneNumber2))
                         {
                             <span class="d-inline-block text-nowrap">
-                                <i class="fas fa-phone-square-alt me-2"></i>
+                                <i class="bi bi-phone-vibrate-fill me-2"></i>
                                 <a href="@TelUriPhoneNo(userInfo.PhoneNumber2)">@DisplayPhoneNo(userInfo.PhoneNumber2)</a>
                             </span>
                         }
@@ -120,8 +120,8 @@
             else
             {
                 <div class="d-inline-block p-3" style="background-color: lightgray">
-                    <i class="fas fa-users fa-3x d-inline-block me-3"></i>
-                    <i class="far fa-question-circle fa-3x"></i>
+                    <i class="bi bi-people-fill icon-3x d-inline-block me-3"></i>
+                    <i class="bi bi-question-circle icon-3x"></i>
                 </div>
             }
         </div>

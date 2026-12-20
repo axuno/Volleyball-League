@@ -73,7 +73,7 @@
                         {
                             // MatchTime is defined as a zoned time, NOT UTC. It is always the same, never mind DST
                             <div class="text-success col-12">@Localizer["Home match day"]</div>
-                            <div class="col-12 mb-2"><i class="far fa-calendar-alt"></i><span class="d-inline-block me-2"></span>@DateTimeFormatInfo.CurrentInfo?.GetDayName((DayOfWeek)teamVenueInfo.MatchDayOfWeek), @(DateTime.UtcNow.Date.Add(teamVenueInfo.MatchTime.Value).ToShortTimeString()) @(Model.TimeZoneConverter.ToZonedTime(DateTime.UtcNow)?.Abbreviation)</div>
+                            <div class="col-12 mb-2"><i class="bi bi-calendar3"></i><span class="d-inline-block me-2"></span>@DateTimeFormatInfo.CurrentInfo?.GetDayName((DayOfWeek)teamVenueInfo.MatchDayOfWeek), @(DateTime.UtcNow.Date.Add(teamVenueInfo.MatchTime.Value).ToShortTimeString()) @(Model.TimeZoneConverter.ToZonedTime(DateTime.UtcNow)?.Abbreviation)</div>
                         }
                         else
                         {
@@ -88,7 +88,7 @@
                         @if (teamPhotoInfo.Uri != null)
                         {
                             <div class="col-12">
-                                <span class="d-inline-block me-2"><i class="fas fa-camera"></i> @Localizer["Photo of {0}", zonedLastModified.DateTimeOffset.DateTime.ToShortDateString() + " " + zonedLastModified.Abbreviation]</span>
+                                <span class="d-inline-block me-2"><i class="bi bi-camera-fill"></i> @Localizer["Photo of {0}", zonedLastModified.DateTimeOffset.DateTime.ToShortDateString() + " " + zonedLastModified.Abbreviation]</span>
                                 <a class="btn btn-sm btn-primary d-inline-block me-2" data-bs-target="#show-team-photo-@(teamVenueInfo.TeamId)" data-bs-toggle="modal" href="#">
                                     @Localizer["View"]
                                 </a>
@@ -104,7 +104,7 @@
                         else
                         {
                             <div class="col-12">
-                                <i class="fas fa-camera"></i>
+                                <i class="bi bi-camera-fill"></i>
                                 <span class="d-inline-block mx-2 text-danger">@Localizer["No team photo has been uploaded"]</span>
                                 <a class="btn btn-sm btn-primary d-inline-block"
                                    asp-controller="@nameof(Upload)"
@@ -136,7 +136,7 @@
                             <div class="col-12 mb-2">
                                 @if (teamVenueInfo.VenueId.HasValue)
                                 {
-                                    <div><i class="fas fa-map-marker-alt"></i><span class="d-inline-block me-2"></span><span class="fw-bold">@teamVenueInfo.VenueName</span> <span>@{if (!string.IsNullOrWhiteSpace(teamVenueInfo.VenueExtension))
+                                    <div><i class="bi bi-geo-alt-fill"></i><span class="d-inline-block me-2"></span><span class="fw-bold">@teamVenueInfo.VenueName</span> <span>@{if (!string.IsNullOrWhiteSpace(teamVenueInfo.VenueExtension))
                                         {<text>(@teamVenueInfo.VenueExtension)</text>}}</span></div>
                                     <div>@(string.Join(", ", teamVenueInfo.VenuePostalCode, teamVenueInfo.VenueCity, teamVenueInfo.VenueStreet))</div>
                                     <div>
@@ -153,7 +153,7 @@
                                 else
                                 {
                                     <div>
-                                        <i class="fas fa-map-marker-alt"></i><span class="d-inline-block me-2"></span>
+                                        <i class="bi bi-geo-alt-fill"></i><span class="d-inline-block me-2"></span>
                                         [@(Localizer["There is no venue assigned to the team"])]
                                     </div>
                                 }
@@ -197,8 +197,8 @@
                                         <div class="col-12">
                                             <div class="font-weight-normal">
                                                 <a data-bs-toggle="collapse" href="#user-@userInfo.UserId" aria-expanded="false" class="d-inline-block collapsed">
-                                                    <i class="fas fa-user"></i><span class="username d-inline-block ms-2 me-2">@userInfo.CompleteNameWithNickName</span>
-                                                    <i class="fas fa-chevron-left pull-end text-success"></i>
+                                                    <i class="bi bi-person-fill"></i><span class="username d-inline-block ms-2 me-2">@userInfo.CompleteNameWithNickName</span>
+                                                    <i class="bi bi-chevron-left text-success"></i>
                                                     @{
                                                         if (userInfo.IsManager && string.IsNullOrEmpty(userInfo.PhoneNumber))
                                                         {
@@ -208,14 +208,14 @@
                                                 </a>
                                             </div>
                                             <div id="user-@userInfo.UserId" class="collapse mb-2 ms-5">
-                                                <div><i class="far fa-envelope"></i><span class="d-inline-block me-2"></span><a href="mailto:@userInfo.Email">@userInfo.Email</a></div>
+                                                <div><i class="bi bi-envelope"></i><span class="d-inline-block me-2"></span><a href="mailto:@userInfo.Email">@userInfo.Email</a></div>
                                                 <span class="d-inline-block me-4">
-                                                    <i class="fas fa-phone-square-alt"></i><span class="d-inline-block me-2"></span><a href="@TelUriPhoneNo(userInfo.PhoneNumber)">@DisplayPhoneNo(userInfo.PhoneNumber)</a>
+                                                    <i class="bi bi-phone-vibrate-fill"></i><span class="d-inline-block me-2"></span><a href="@TelUriPhoneNo(userInfo.PhoneNumber)">@DisplayPhoneNo(userInfo.PhoneNumber)</a>
                                                 </span>
                                                 @if (!string.IsNullOrEmpty(userInfo.PhoneNumber2))
                                                 {
                                                     <span class="d-inline-block text-nowrap">
-                                                        <i class="fas fa-phone-square-alt"></i>
+                                                        <i class="bi bi-phone-vibrate-fill"></i>
                                                         <a href="@TelUriPhoneNo(userInfo.PhoneNumber2)">@DisplayPhoneNo(userInfo.PhoneNumber2)</a>
                                                     </span>
                                                 }
@@ -254,11 +254,12 @@
     <style type="text/css">
         /* Team members */
 
-        .fas.fa-chevron-left {
+        .bi.bi-chevron-left {
+            display: inline-block;
             transition: .3s transform ease-in-out;
         }
 
-        a.collapsed .fas.fa-chevron-left {
+        a.collapsed .bi.bi-chevron-left {
             transform: rotate(-90deg);
         }
 

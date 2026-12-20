@@ -1,4 +1,5 @@
-﻿@using League.Helpers
+﻿@using System.Threading
+@using League.Helpers
 @using League.Routing
 @using Microsoft.AspNetCore.Mvc.Localization
 @using TournamentManager.MultiTenancy
@@ -18,6 +19,7 @@
     }
     <partial name="@League.Views.ViewNames.Shared._FavIcons" />
     <link rel="stylesheet" href="~/lib/bootstrap/bootstrap.min.css" asp-append-version="true"> @* static web asset from League *@
+    <link rel="stylesheet" href="~/lib/bootstrap-icons/bootstrap-icons.min.css" asp-append-version="true"> @* static web asset from League *@
     <link rel="stylesheet" href="~/css/site.min.css" asp-append-version="true" /> @* static web asset from League *@
     <style type="text/css">
         .site-sticky-top {
