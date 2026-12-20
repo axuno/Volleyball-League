@@ -117,9 +117,9 @@ public class Upload : AbstractController
             Path.GetExtension(ContentDispositionHeaderValue.Parse(file.ContentDisposition).FileName.Value
                 ?.ToLowerInvariant() ?? string.Empty);
 
-        if (!new[] {".jpg", ".jpeg", ".png"}.Contains(extension))
+        if (!new[] {".jpg", ".jpeg", ".png", ".webp"}.Contains(extension))
         {
-            const string message = "Uploaded file must be of type JPG, JPEG or PNG";
+            const string message = "Uploaded file must be of type JPG, JPEG, PNG or WEBP";
             Response.StatusCode = 409;
             var msg = _localizer[message].Value;
             _logger.LogError(message);

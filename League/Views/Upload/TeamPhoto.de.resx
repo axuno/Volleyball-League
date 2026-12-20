@@ -156,6 +156,12 @@
   <data name="original size" xml:space="preserve">
     <value>Originalgröße</value>
   </data>
+  <data name="Remove file" xml:space="preserve">
+    <value>Datei entfernen</value>
+  </data>
+  <data name="Invalid file type" xml:space="preserve">
+    <value>Dateityp ist nicht erlaubt</value>
+  </data>
   <data name="Remove files" xml:space="preserve">
     <value>Dateien entfernen</value>
   </data>

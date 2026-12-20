@@ -114,13 +114,13 @@ module.exports = function (grunt) {
                 nonull: true
             },
             dropzone_js: {
-                src: ['node_modules/dropzone/dist/min/dropzone.min.js'],
+                src: ['node_modules/dropzone/dist/dropzone-min.js'],
                 dest: 'wwwroot/lib/dropzone/dropzone.min.js',
                 nonull: true
             },
             dropzone_css: {
                 // Note: uglify is not compatible with ES6 (e.g. const instead of var)
-                src: ['node_modules/dropzone/dist/min/basic.min.css', 'node_modules/dropzone/dist/min/dropzone.min.css'],
+                src: ['node_modules/dropzone/dist/basic.css', 'node_modules/dropzone/dist/dropzone.css'],
                 dest: 'wwwroot/lib/dropzone/dropzone.min.css',
                 nonull: true
             }
