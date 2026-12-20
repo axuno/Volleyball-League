@@ -132,7 +132,7 @@
   <data name="Uploaded file is empty" xml:space="preserve">
     <value>Hochgeladene Datei is leer</value>
   </data>
-  <data name="Uploaded file must be of type JPG, JPEG or PNG" xml:space="preserve">
-    <value>Hochgeladene Datei muss vom Typ JPG, JPEG oder PNG sein</value>
+  <data name="Uploaded file must be of type JPG, JPEG, PNG or WEBP" xml:space="preserve">
+    <value>Hochgeladene Datei muss vom Typ JPG, JPEG, PNG oder WEBP sein</value>
   </data>
 </root>

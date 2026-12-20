@@ -18,7 +18,7 @@
                 <form asp-action="@nameof(Upload.TeamPhoto)" asp-controller="@nameof(Upload)" asp-route-tenant="@tenantUrlSegment" asp-route-id="" class="dropzone dz-clickable" id="teamPhotoUploader">
                     <input type="hidden" name="teamId" value="@Model.Team.Id" />
                     <div class="dz-message">
-                        @Localizer["Drop files here or click to select"].
+                        @Localizer["Drop files here or click to select"]
                     </div>
                 </form>
             </div>
@@ -69,6 +69,28 @@
             padding: 0 !important;
             border: 4px dashed gray !important;
         }
+        @* Dropzone's default error message is absolutely positioned and overlaps the remove link *@
+        .dropzone .dz-preview .dz-error-message {
+            position: static;
+            width: auto;
+            top: auto;
+            left: auto;
+            padding: 0;
+            color: var(--bs-danger);
+            background: none;
+            opacity: 1;
+        }
+        .dropzone .dz-preview .dz-error-message:after {
+            content: none !important;
+        }
+
+        .dropzone .dz-preview:not(.dz-processing) .dz-progress {
+            display: none !important;
+        }
+
+        .dropzone .dz-preview .dz-error-mark {
+            display: none !important;
+        }
     </style>
 }
 @section scripts
@@ -78,10 +100,10 @@
         //<![CDATA[
         document.addEventListener('DOMContentLoaded', function () {
 
-            var img = document.getElementById("team-photo");
+            const img = document.getElementById("team-photo");
             if (img != null) {
                 if (img.naturalWidth !== undefined && img.naturalHeight !== undefined) {
-                    var text = document.createTextNode(' - @Localizer["original size"]: ' +
+                    const text = document.createTextNode(' - @Localizer["original size"]: ' +
                         img.naturalWidth +
                         ' x ' +
                         img.naturalHeight +
@@ -91,29 +113,30 @@
             }
         });
         @* DO NOT include Dropzone into document.addEventListener('DOMContentLoaded', ...) *@
-        Dropzone.options.teamPhotoUploader = {
+        const dropzone = new Dropzone("#teamPhotoUploader", {
             init: function() {
                 this.on('success',
                     function(file, response) {
                         @* // Handle the responseText here: add the text to the preview element:*@
-                        var div = document.createElement('div');
+                        const div = document.createElement('div');
                         div.innerText = response.info;
-                        var attr = document.createAttribute('class');
+                        const attr = document.createAttribute('class');
                         attr.value = 'small text-center text-success';
                         div.setAttributeNode(attr);
                         file.previewTemplate.appendChild(div);
                         location.reload(); // reload this page
                     });
-                this.on('error',
-                    function(file, response, xhr) {
-                        @* // Handle the responseText here: add the text to the preview element: *@
-                        var div = document.createElement('div');
-                        div.innerText = response.error;
-                        var attr = document.createAttribute('class');
-                        attr.value = 'small text-center text-error';
-                        div.setAttributeNode(attr);
-                        file.previewTemplate.appendChild(div);
-                    });
+                this.on('maxfilesexceeded', function(file) {
+                    // this.removeFile(file);
+                });
+                this.on('removedfile', function(file) {
+                    // Removing a rejected file needs no further action.
+                    if (file.accepted === false) return;
+                    // Re-add rejected files so the first one takes the freed slot and loses its error.
+                    const rejected = this.files.filter(function(f) { return f.accepted === false; });
+                    rejected.forEach(function(f) { this.removeFile(f); }, this);
+                    rejected.forEach(function(f) { this.addFile(f); }, this);
+                });
             },
 
             paramName: 'file',
@@ -132,14 +155,14 @@
             maxFiles: 1,
             clickable: true,
             dictMaxFilesExceeded: '@Localizer["Maximum number of files: {{maxFiles}}"].Value',
-            acceptedFiles: '.jpg, .jpeg, .png' @*,
+            acceptedFiles: '.jpg, .jpeg, .png, .webp' @*,
                 success: function(file, serverResponse) {
                     alert(serverResponse + ' Success!!!');
                 },
                 error: function(file, msg, xhr) {
                     alert(msg.error + ' Error!!!');
                 }*@
-        };
+        });
         //]]>
     </script>
 }
