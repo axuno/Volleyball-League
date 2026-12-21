@@ -50,7 +50,7 @@
                 <div class="input-group">
                     <input asp-for="EmailOrUsername" class="form-control" required="required" />
                     <span class="input-group-text">
-                        <i class="bi bi-person-fill"></i>
+                        <i class="bi bi-person-fill icon-lg"></i>
                     </span>
                 </div>
                 <span asp-validation-for="EmailOrUsername" class="text-danger"></span>
@@ -65,7 +65,7 @@
                             style="cursor: pointer"
                             onclick="Site.ShowHidePassword(this)"
                             onkeyup="if(event.keyCode !== 9) Site.ShowHidePassword(this);">
-                        <i class="bi bi-eye-fill"></i>
+                        <i class="bi bi-eye-fill icon-lg"></i>
                     </button>
                 </div>
                 <span asp-validation-for="Password" class="text-danger"></span>
